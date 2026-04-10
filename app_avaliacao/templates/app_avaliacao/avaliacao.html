@@ -1,0 +1,90 @@
+{% extends 'app_home/base.html' %}
+
+{% block title %}
+    Página de Avaliação de Requisitos
+{% endblock %}
+
+{% block content %}
+    <h1>Página de avaliação de requisitos</h1>
+
+    <div class = "d-flex justify-content-center mb-3">
+       
+        <a href = "{% url 'cadastrar_avaliacao' %}" class = "btn btn-success">Cadastrar Avaliação</a>
+               
+    </div>
+
+    <div class="card-body">
+
+         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class = "mb-0">📋 Lista de Avaliações</h5>
+            <span class="badge bg-light text-dark">
+                Total: {{ total }}
+            </span>
+        </div>
+
+        <div class = "table-responsive">
+           {% if total > 0 %}
+                {{ tabela|safe }}
+            {% else %}
+                <p class="text-muted text-center">Nenhuma avaliação encontrada.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    
+
+    {% if avaliacao_selecionada %}
+        <div class = "card mt-4 border-primary">
+            <div class = "card-body">
+               
+                <h5 class = "card-title">📄 Detalhes da Avaliação</h5>
+                               
+                <hr>               
+                
+                <div class="d-flex gap-2">
+                    
+                    <a href="{% url 'cadastrar_avaliacao_unidade' avaliacao_selecionada.id_avaliacao %}" class="btn btn-warning">
+                        ⭐ Avaliação da Unidade
+                    </a>
+                    <a href="{% url 'listar_avaliacao' %}" class="btn btn-secondary">
+                        Fechar
+                    </a>
+                </div>                
+
+                <p><strong>ID:</strong> {{ avaliacao_selecionada.id_avaliacao }}</p>
+                <p><strong>Requisito:</strong> {{ avaliacao_selecionada.requisito.nome_requisito }}</p>
+                <p><strong>Unidade:</strong> {{ avaliacao_selecionada.unidade }}</p>
+                <p><strong>Ano:</strong> {{ avaliacao_selecionada.ano }}</p>
+                <p><strong>Alínea:</strong> {{ avaliacao_selecionada.alinea }}</p>
+                <p><strong>Pontuação Máxima:</strong> {{ avaliacao_selecionada.pontuacao_maxima }}</p>
+                <p><strong>Pontuação Obtida:</strong> {{ avaliacao_selecionada.pontuacao_obtida }}</p>
+                <p><strong>Detalhes:</strong> {{ avaliacao_selecionada.detalhes }}</p>
+                <p><strong>Período Referência:</strong> {{ avaliacao_selecionada.periodo_referencia }}</p>
+                <p><strong>Observações:</strong> {{ avaliacao_selecionada.observacoes }}</p>
+                <p><strong>Justificativa CNJ:</strong> {{ avaliacao_selecionada.justificativa_cnj }}</p>
+                <p><strong>Expectativa Pontuação:</strong> {{ dados_unidade.expectativa_pontuacao|default:"" }}</p>
+                <p><strong>Observação Unidade:</strong> {{ dados_unidade.observacao_unidade|default:"" }}</p>
+
+                
+            </div>
+        </div>
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% if messages %}
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                {% for message in messages %}
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Sucesso',
+                        text: '{{ message }}',
+                        confirmButtonText: 'OK',    
+                                  
+                    });
+                {% endfor %}
+            });
+        </script>
+    {% endif %}
+
+{% endblock %}

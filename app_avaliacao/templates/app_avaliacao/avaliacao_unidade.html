@@ -1,0 +1,88 @@
+{% extends 'app_home/base.html' %}
+
+{% block title %}
+    Avaliação Unidade
+{% endblock %}
+
+{% block content %}
+    
+    <div class = "container mt-4">
+        <div class = "card border-primary shadow">
+            <div class = "card-header">
+                <h1>⭐ Avaliação da Unidade: {{ avaliacao_requisito.requisito.nome_requisito }}</h1>
+            </div>
+
+
+            <div class = "card-body">
+                <div class = "row mb-4 p-3 bg-light rounded border">
+                    <div class = "col-md-6">
+                        <strong>Requisito:</strong>
+                        <p class = "text-muted">{{ avaliacao_requisito.requisito.nome_requisito }}</p>
+                    </div>
+                    <div class = "col-md-3">
+                        <strong>Ano:</strong>
+                        <p class = "text-muted">{{ avaliacao_requisito.ano }}</p>
+                    </div>                    
+                </div>
+
+                <form action = "" method = "post" class = "row" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class = "col-12 md-6 mb-3">
+                        <label class = "form-label font-weight-bold">Expectativa de Pontuação</label>
+                        <input type="number" step = "0.01" name = "expectativa_pontuacao" 
+                            class = "form-control" 
+                            value = "{{ avaliacao_unidade.expectativa_pontuacao|default:'' }}" 
+                            placeholder = "Expectativa de pontuação"
+                        >
+                    </div>
+                    <div class = "col-12 mb-3">
+                            <label class = "form-label font-weight-bold">Observações da Unidade</label>
+                            <textarea name = "observacao_unidade" class = "form-control" rows = "4" 
+                            placeholder = "Descreva as observações específicas da unidade...">{{ avaliacao_unidade.observacao_unidade }}</textarea>                    
+                    </div>                           
+
+             
+
+                    <div class = "col-12 mb-3">
+                        <div class = "p-3 border rounded bg-light">
+                            <label class = "form-label"><strong>📁 Selecionar Documentos:</strong></label>
+                            <input type = "file" name = "arquivos_anexos" class="form-control" multiple>
+                        
+                            <div class="mt-2">
+                                <button type="submit" name="btn_enviar_anexos" class="btn btn-info btn-sm">
+                                    <i class="fas fa-upload"></i> Enviar Anexos Agora
+                                </button>
+                                <small class="text-muted d-block mt-1">Clique acima para fazer o upload dos arquivos selecionados antes de finalizar.</small>
+                            </div>
+                        </div>                       
+                    </div>
+
+                    {% if anexos %}
+                        <div class = "mt-3">
+                            <h6>Arquivos já enviados:</h6>
+                            <ul class = "list-group">
+                                {% for anexo in anexos %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ anexo.nome_arquivo }}
+                                        <a href="{{ anexo.arquivo.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Visualizar</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <div class="col-12 d-flex justify-content-end gap-2 border-top pt-3">
+                        <a href="{% url 'listar_avaliacao' %}" class="btn btn-outline-secondary">Voltar</a>
+                        <button type="submit" name="btn_salvar_avaliacao" class="btn btn-primary">
+                            Salvar Avaliação da Unidade
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

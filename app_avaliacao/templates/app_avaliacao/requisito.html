@@ -1,0 +1,56 @@
+{% extends 'app_home/base.html' %}
+
+{% block title %}
+    Página de Requisitos
+{% endblock %}
+
+{% block content %}
+    <h1>Página de requisitos</h1>
+
+    <div class="d-flex justify-content-center gap-4 mb-4">
+        <a href="{% url 'cadastrar_requisito' %}" class="btn btn-success">
+            ➕ Criar Requisito
+        </a>
+
+        <button type="reset" class="btn btn-secondary">
+            ❌ Cancelar
+        </button>
+    </div>    
+   
+
+    <div class="card shadow-sm border-0 mt-4">
+        
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class = "mb-0">📋 Lista de Requisitos</h5>
+            <span class="badge bg-light text-dark">
+                Total: {{ total }}
+            </span>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                {{ tabela|safe }}
+            </div>
+        </div>
+
+    </div>
+    
+  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% if messages %}
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                {% for message in messages %}
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Sucesso',
+                        text: '{{ message }}',
+                        confirmButtonText: 'OK',    
+                        timer: 2500          
+                    });
+                {% endfor %}
+            });
+        </script>
+    {% endif %}
+ 
+{% endblock %}

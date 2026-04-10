@@ -1,0 +1,41 @@
+{% block content %}
+    <form action = "" method = "post">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div class = "alert alert-danger">
+                Corrija os erros abaixo.
+            </div>
+        {% endif %}
+
+        <div class = "mb-3">
+            {{ form.eixo.label_tag }}
+            {{ form.eixo }}
+        </div>
+
+        <div class = "mb-3">
+            {{ form.nome_requisito.label_tag }}
+            {{ form.nome_requisito }}
+        </div>
+        {% if form.nome_requisito.errors %}
+            <div class="text-danger small">
+                {{ form.nome_requisito.errors }}
+            </div>
+        {% endif %}
+
+
+        <div class = "mb-3">
+            {{ form.status.label_tag }}
+            {{ form.status }}
+        </div>
+        
+        <div class = "d-flex justify-content-between">
+            <button type = "submit" class="btn btn-success">
+                💾 Salvar alterações
+            </button>
+            
+            <a href ="{% url 'requisito' %}" class="btn btn-outline-secondary">
+                ← Voltar
+            </a>
+        </div>
+    </form>
+{% endblock %}

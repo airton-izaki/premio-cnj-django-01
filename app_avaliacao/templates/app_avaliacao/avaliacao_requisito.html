@@ -1,0 +1,117 @@
+{% extends 'app_home/base.html' %}
+{% load static %}
+
+{% block title %}
+    Avaliação Requisito
+{% endblock %}
+
+{% block content %}
+    <div class = "container">
+       <h2 class = "form-title">{{ titulo }}</h2>
+        <div class="card shadow-sm">
+            <div class = "card-header">                
+                <small>Preencha os campos abaixo para cadastrar uma nova avaliação no sistema.</small>
+            </div>
+            <div class = "card-body">
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            <strong>{{ error }}</strong>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+
+                <form action = "" method = "post">
+                    {% csrf_token %}
+                    {{ form.id_avaliacao }}
+
+					<div class = "row">                        
+						<div class = "col-6 mb-4">
+                            {{ form.requisito.label_tag }}
+                            {{ form.requisito }}
+                        </div>
+
+                        <div class = "col-6 mb-4">
+                            {{ form.ano.label_tag }}
+                            {{ form.ano }}
+                        </div>
+					</div>
+
+                    <div class = "row">
+
+                        <div class = "col-6 mb-4">
+                            {{ form.unidade.label_tag }}
+                            {{ form.unidade }}
+                        </div>
+
+                        <div class="col-6  mb-4">
+                            {{ form.alinea.label_tag }}
+                            {{ form.alinea }}
+                        </div>
+
+                    </div>
+
+                     <div class = "row">
+                        <div class = "col-6  mb-4">
+                            {{ form.pontuacao_maxima.label_tag }}
+                            {{ form.pontuacao_maxima }}
+                        </div>
+
+                        <div class = "col-6  mb-4">
+                            {{ form.pontuacao_obtida.label_tag }}
+                            {{ form.pontuacao_obtida }}
+                        </div>
+                     </div>
+
+                     <div class = "row">
+                        <div class = "col-6 mb-4">
+                            {{ form.detalhes.label_tag }}
+                            {{ form.detalhes }}
+                        </div>
+
+                        <div class = "col-6 mb-4">
+                            {{ form.periodo_referencia.label_tag }}
+                            {{ form.periodo_referencia }}
+                        </div>
+                     </div>
+
+                    <div class = "row">
+                        <div class = "col-6 mb-4">
+                            {{ form.observacoes.label_tag }}
+                            {{ form.observacoes }}
+                        </div>
+
+                        <div class = "col-6 mb-4">
+                            {{ form.comprovacoes.label_tag }}
+                            {{ form.comprovacoes }}
+                        </div>
+                    </div>          
+
+                    <div class = "mb-4">
+						{{ form.justificativa_cnj.label_tag }}
+						{{ form.justificativa_cnj }}
+					</div>
+                  
+                    <hr>
+
+                    <div class="button">
+                        <button type = "submit" class="btn btn-success">{{ acao }}</button>
+                       <button type = "reset" class="btn btn-light border"> ❌ Cancelar</button>
+                        <a href="{% url 'listar_avaliacao' %}" class="btn btn-secondary">
+							🔙 Voltar
+						</a>
+                    </div>
+                    
+                </form>
+               
+            </div>
+        </div>
+       
+    </div>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+    
+{% endblock %}

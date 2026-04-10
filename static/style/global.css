@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* Definição de Variáveis baseadas na imagem */
+:root {
+    --primary-blue: #004164;    /* Pantone 302 C */
+    --secondary-blue: #427591;  /* Pantone 302 C 70% */
+    --success-green: #1F5836;   /* Pantone 357 C */
+    --action-yellow: #F5AF00;   /* Pantone 7408 C */
+    --light-yellow: #FCCC74;    /* Pantone 7408 C 60% */
+    --bg-light: #f8f9fa;
+
+    /* Definições de Fontes baseadas na imagem */
+    --font-main: 'Museo Sans', 'Segoe UI', Tahoma, sans-serif;
+    --font-serif-bold: 'Museo Slab', 'Museo', serif;
+    --font-secondary: 'Noto Serif', Georgia, serif;
+    --font-accent: 'Canto', 'Times New Roman', serif;
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: 300; /* Museo Sans 300 para leitura */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Títulos e Tipografia */
+h1 {
+    text-align: center;    
+    font-weight: 900;
+    border-bottom: 3px solid var(--action-yellow);
+    padding-bottom: 8px;
+    margin: 30px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-serif-bold);
+    font-weight: 700;
+    color: var(--primary-blue);    
+    letter-spacing: -0.5px;
+}
+
+/* Botões Customizados */
+.btn-success {
+    background-color: var(--success-green) !important;
+    border-color: var(--success-green) !important;
+}
+
+.btn-warning {
+    background-color: var(--action-yellow) !important;
+    border-color: var(--action-yellow) !important;
+    color: #fff !important;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-blue) !important;
+    border-color: var(--secondary-blue) !important;
+}
+
+/* Estilização do Card (Lista de Avaliações) */
+.card-header.bg-primary {
+    background-color: var(--primary-blue) !important;
+    border-bottom: 2px solid var(--action-yellow);
+}
+
+.card.border-primary {
+    border-color: var(--primary-blue) !important;
+}
+
+/* Estilização da Tabela (se a variável {{ tabela }} gerar <table>) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: var(--bg-light);
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--secondary-blue) !important;
+}
+
+/* Badge de Total */
+.badge.bg-light.text-dark {
+    font-size: 0.9rem;
+    border: 1px solid var(--secondary-blue);
+}
+
+/* Detalhes da Avaliação */
+.card-title {
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+hr {
+    border-top: 1px solid var(--secondary-blue);
+    opacity: 0.2;
+}
+
+/* Efeito Hover nos botões para dinamismo */
+.btn:hover {
+    filter: brightness(1.2);
+    transition: 0.3s;
+}
+

@@ -1,0 +1,89 @@
+{% block content %}
+    <div class = "container mt-4">
+        <div class = "card shadow sm">
+            <div class = "card-header">
+                <h5 class = "mb-0">Editar Avaliação</h5>
+            </div>
+
+            <div class = "card-body">
+                <form action = "" method = "post">
+                    {% csrf_token %}
+
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            {{ form.requisito.label_tag }}
+                            {{ form.requisito }}
+                        </div>
+                         <div class = "col-md-6">
+                            {{ form.unidade.label_tag }}
+                            {{ form.unidade }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            {{ form.Ano.label_tag }}
+                            {{ form.ano }}
+                        </div>
+                         <div class = "col-md-6">
+                            {{ form.Alinea.label_tag }}
+                            {{ form.alinea }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            {{ form.Pontuação Máxima.label_tag }}
+                            {{ form.pontuacao_maxima }}
+                        </div>
+                         <div class = "col-md-6">
+                            {{ form.Pontuação Obtida.label_tag }}
+                            {{ form.pontuacao_obtida }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            {{ form.Detalhes.label_tag }}
+                            {{ form.detalhes }}
+                        </div>
+                         <div class = "col-md-6">
+                            {{ form.Período de Referência.label_tag }}
+                            {{ form.periodo_referencia }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-md-6">
+                            {{ form.Observações.label_tag }}
+                            {{ form.observacoes  }}
+                        </div>
+                         <div class = "col-md-6">
+                            {{ form.Comprovações.label_tag }}
+                            {{ form.comprovacoes }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-md-12">
+                            {{ form.Justificativa CNJ.label_tag }}
+                            {{ form.justificativa_cnj  }}
+                        </div>                        
+                    </div>
+
+                    <div class = "d-flex justify-content-end gap-2 mt-4">
+                        <button type = "submit" class = "btn btn-success">
+                            Salvar Alterações
+                        </button>
+
+                        <a href="{% url 'listar_avaliacoes' %}" class="btn btn-secondary">
+                        Voltar
+                    </a>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock  %}

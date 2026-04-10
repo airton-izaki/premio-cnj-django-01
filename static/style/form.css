@@ -1,0 +1,174 @@
+
+/* Importação da Noto Serif (opcional, para textos auxiliares) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700&display=swap');
+
+/* Definição de Variáveis baseadas na imagem */
+:root {
+    --primary-blue: #004164;    /* Pantone 302 C */
+    --secondary-blue: #427591;  /* Pantone 302 C 70% */
+    --success-green: #1F5836;   /* Pantone 357 C */
+    --action-yellow: #F5AF00;   /* Pantone 7408 C */
+    --light-yellow: #FCCC74;    /* Pantone 7408 C 60% */
+    --bg-light: #f8f9fa;
+
+    --font-main: 'Museo Sans', sans-serif;
+    --font-title: 'Museo Slab', serif;
+}
+
+
+
+/* Títulos e Tipografia */
+h2 {
+    font-family: var(--font-title);
+    text-align: center;
+    color: var(--primary-blue);
+    font-weight: 700;
+    border-bottom: 3px solid var(--action-yellow);
+    padding-bottom: 10px;
+    margin: 50px;
+}
+
+.card {
+    border-radius: 8px;
+    border: none;
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: var(--primary-blue);
+    font-family: var(--font-main);
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 4px solid var(--action-yellow);
+}
+
+/* Estilização dos Labels */
+label {
+    font-family: var(--font-main);
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 5px;
+    
+}
+
+input[type="text"], 
+input[type="number"], 
+input[type="email"], 
+input[type="date"], 
+select, 
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-main);
+    font-weight: 300; /* Museo Sans 300 */
+    color: #495057;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--secondary-blue);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 65, 100, 0.15);
+}
+
+/* Mensagens de Erro */
+.text-danger {
+    font-family: var(--font-main);
+    font-weight: 500;
+    color: var(--error-red) !important;
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+/* Botões Customizados */
+.btn-primary, .btn-light, .btn-success, .btn-warning, .btn-secondary   {
+    background-color: var(--success-green) !important;
+    border-color: var(--light-yellow);
+    font-family: var(--font-main);
+    color: #fff;
+    font-weight: 700;
+    transition: 0.3s;
+    transform: translateY(-1px);
+    /* --- Atributos de Padronização de Tamanho --- */
+    min-width: 160px;
+    padding: 10px 20px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+}
+
+.btn-light {
+    background-color: var(--secondary-blue) !important;
+    
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-blue) !important;
+   
+}
+
+.btn-success {
+    background-color: var(--success-green) !important;
+   
+}
+
+.btn-warning {
+    background-color: var(--action-yellow) !important;
+   
+}
+
+.btn-secondary {
+    background-color: var(--secondary-blue) !important;
+    
+}
+
+/* Estilização do Card (Lista de Avaliações) */
+.card-header.bg-primary {
+    background-color: var(--primary-blue) !important;
+   
+}
+
+.card.border-primary {
+    border-color: var(--primary-blue) !important;
+}
+
+/* Estilização da Tabela (se a variável {{ tabela }} gerar <table>) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: var(--bg-light);
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--secondary-blue) !important;
+}
+
+/* Badge de Total */
+.badge.bg-light.text-dark {
+    font-size: 0.9rem;
+    border: 1px solid var(--secondary-blue);
+}
+
+/* Detalhes da Avaliação */
+.card-title {
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+hr {
+    border-top: 1px solid var(--secondary-blue);
+    opacity: 0.2;
+}
+
+/* Efeito Hover nos botões para dinamismo */
+.btn:hover {
+    filter: brightness(1.2);
+    transition: 0.3s;
+}
