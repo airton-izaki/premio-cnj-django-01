@@ -20,10 +20,12 @@ from django.conf.urls.static  import static
 from django.conf              import settings
 from app_home.views           import HomePage
 from app_avaliacao.views      import Dashboard, Listar_Requisito, Requisito_Form,  Avaliacao_Requisito_Form, Listar_Avaliacao, AvaliacaoUnidadeForm
+from app_home.views           import LoginView, LogouView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',                           HomePage,                  name = 'home'),
+    path('',                           HomePage,                  name = 'home'),    
     path('avaliacao/',                 Listar_Avaliacao,          name = 'listar_avaliacao'), 
     path('avaliacao/cadastrar/',       Avaliacao_Requisito_Form,  name = 'cadastrar_avaliacao'),
     path('avaliacao/avaliar_unidade/<int:avaliacao_id>/', AvaliacaoUnidadeForm, name = 'cadastrar_avaliacao_unidade'),
@@ -36,7 +38,8 @@ urlpatterns = [
     # Rota para Cadastrar: não passa pk (o valor padrão na função é None)
     path('requisito/cadastrar/',       Requisito_Form,      name = 'cadastrar_requisito'),
     
+    path("login/",                     LoginView,           name = "login"),
+    path("logout/",                    LogouView,           name = "logout"),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+
